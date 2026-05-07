@@ -973,7 +973,93 @@ section:nth-child(even):not(#hero) {
   66%     { filter: drop-shadow(0 0 8px rgba(200, 168, 88, 0.4)); }
 }
 
-/* ── 17. REDUCED MOTION ────────────────────────────────────── */
+/* ── 17. HERO TERMINAL ─────────────────────────────────────── */
+.hero-terminal {
+  margin-top: 2.75rem;
+  width: 100%;
+  max-width: 500px;
+  margin-inline: auto;
+  background: rgba(5, 9, 18, 0.88);
+  border: 1px solid rgba(200, 168, 88, 0.18);
+  border-radius: 8px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 28px 72px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-out);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.78rem;
+  text-align: left;
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  user-select: none;
+}
+
+.terminal-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.terminal-dot--red    { background: #ff5f57; }
+.terminal-dot--yellow { background: #febc2e; }
+.terminal-dot--green  { background: #28c840; }
+
+.terminal-title {
+  flex: 1;
+  text-align: center;
+  font-size: 0.67rem;
+  letter-spacing: 0.1em;
+  color: var(--clr-text-muted);
+}
+
+.terminal-body {
+  padding: 1.1rem 1.4rem 1.2rem;
+  min-height: 148px;
+  max-height: 200px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  line-height: 1.85;
+}
+.terminal-body::-webkit-scrollbar { display: none; }
+
+.t-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  white-space: pre;
+}
+.t-prompt { color: var(--clr-gold); user-select: none; }
+.t-cmd    { color: var(--clr-crystal-3); }
+.t-out    { color: var(--clr-text-muted); padding-left: 1.2rem; white-space: pre; }
+.t-out--hi { color: var(--clr-crystal-1); }
+.t-gap    { height: 0.5rem; }
+
+.t-cursor {
+  display: inline-block;
+  width: 6px;
+  height: 0.9em;
+  background: var(--clr-gold);
+  vertical-align: text-bottom;
+  margin-left: 1px;
+  animation: tBlink 1s step-end infinite;
+}
+@keyframes tBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+@media (max-height: 680px) { .hero-terminal { display: none; } }
+@media (max-width: 480px)  { .hero-terminal { font-size: 0.72rem; } }
+
+/* ── 18. REDUCED MOTION ───────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

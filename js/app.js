@@ -395,6 +395,107 @@
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   }
 
+  /* ── Hero terminal typewriter ───────────────────────── */
+  (function initTerminal() {
+    const termEl = document.querySelector('.hero-terminal');
+    const body   = document.getElementById('terminalBody');
+    if (!termEl || !body) return;
+
+    const SEQ = [
+      { k: 'cmd', text: 'obsidian --connect' },
+      { k: 'out', text: 'Obsidian Global Events · Dubai', hi: true },
+      { k: 'gap' },
+      { k: 'cmd', text: 'list-services' },
+      { k: 'out', text: '  ✶  Corporate Events' },
+      { k: 'out', text: '  ✶  Product Launches' },
+      { k: 'out', text: '  ✶  Luxury Galas' },
+      { k: 'out', text: '  ✶  Conferences & Summits' },
+      { k: 'out', text: '  ✶  Brand Activations' },
+      { k: 'gap' },
+      { k: 'cmd', text: 'show-stats' },
+      { k: 'out', text: '  Events Delivered   120+' },
+      { k: 'out', text: '  Countries          18+' },
+      { k: 'out', text: '  Guests Hosted      50,000+' },
+      { k: 'gap' },
+      { k: 'cmd', text: 'status' },
+      { k: 'out', text: "  Ready. Let's create something remarkable.", hi: true },
+    ];
+
+    const CHAR_MS = 44;
+    const OUT_MS  = 70;
+    const PRE_MS  = 500;
+
+    let cursorEl = null;
+
+    function placeCursor(parent) {
+      if (cursorEl) cursorEl.remove();
+      cursorEl = document.createElement('span');
+      cursorEl.className = 't-cursor';
+      parent.appendChild(cursorEl);
+    }
+
+    function scrollBottom() { body.scrollTop = body.scrollHeight; }
+
+    function runStep(i) {
+      if (i >= SEQ.length) return;
+      const item = SEQ[i];
+      const next = () => runStep(i + 1);
+
+      if (item.k === 'gap') {
+        const el = document.createElement('div');
+        el.className = 't-gap';
+        body.appendChild(el);
+        setTimeout(next, OUT_MS);
+        return;
+      }
+
+      if (item.k === 'out') {
+        setTimeout(() => {
+          const el = document.createElement('div');
+          el.className = 't-out' + (item.hi ? ' t-out--hi' : '');
+          el.textContent = item.text;
+          body.appendChild(el);
+          placeCursor(el);
+          scrollBottom();
+          setTimeout(next, OUT_MS);
+        }, OUT_MS);
+        return;
+      }
+
+      if (item.k === 'cmd') {
+        const line   = document.createElement('div');
+        line.className = 't-line';
+        const prompt = document.createElement('span');
+        prompt.className = 't-prompt';
+        prompt.textContent = '$';
+        const cmd = document.createElement('span');
+        cmd.className = 't-cmd';
+        line.appendChild(prompt);
+        line.appendChild(cmd);
+        body.appendChild(line);
+        placeCursor(cmd);
+        scrollBottom();
+
+        let ci = 0;
+        function typeChar() {
+          if (ci < item.text.length) {
+            cmd.textContent += item.text[ci++];
+            scrollBottom();
+            setTimeout(typeChar, CHAR_MS);
+          } else {
+            setTimeout(next, OUT_MS * 2);
+          }
+        }
+        setTimeout(typeChar, PRE_MS);
+      }
+    }
+
+    setTimeout(() => {
+      termEl.style.opacity = '1';
+      setTimeout(() => runStep(0), 300);
+    }, 1600);
+  }());
+
   /* ── Footer year ─────────────────────────────────────── */
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
